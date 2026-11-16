@@ -46,13 +46,13 @@ Don't say "digital twin", "second brain", "memory layer", "context engine", "kno
 ## What it is
 
 - **A template repo.** You copy it into a private repo of your own. The code is yours, in your repo, next to your data. About 1,400 lines in the core, plus one file per source. Bun and its built-in SQLite, with no runtime packages.
-- **An archive of dated snapshots.** At most one read-only snapshot per source per day in `data/raw/`, kept forever. One SQLite database rebuilt from them anytime. Full-text search that matches word forms, not meanings.
+- **An archive of dated snapshots.** One read-only snapshot per source per day in `data/raw/`, or at the pace a source's `every` sets, kept forever. One SQLite database rebuilt from them anytime. Full-text search that matches word forms, not meanings.
 - **A CLI and an MCP server.** Both read the same database, read-only. Claude Code, Codex, Claude Desktop, and anything else that speaks MCP.
 - **Sources.** Eight ship today. Five fetch on their own: GitHub; every Claude Code, Codex and Pi prompt; iMessage; X, read from your own signed-in agent-browser session, with no paid API key; and mail from any provider with IMAP. Three read an export you download: Google Takeout, the X archive, Raindrop. Your agent writes the rest with `add-source`.
 
 ## What it isn't
 
-- **Not an app you install.** Nothing runs on its own except `commonplace sync`: on a Mac at login and when Messages changes, if you run `commonplace install`, and when an agent session ends, through the Claude Code plugin's hook. Each source takes at most one snapshot a day, and an export source updates when you add a newer export. No tray icon, no account.
+- **Not an app you install.** Nothing runs on its own except `commonplace sync`: on a Mac at login and when Messages changes, if you run `commonplace install`, and when an agent session ends, through the Claude Code plugin's hook. Each source takes one snapshot a day unless its `every` says otherwise, and an export source updates when you add a newer export. No tray icon, no account.
 - **Not a dashboard.** There's no UI. The readers are you at a terminal and your agents.
 - **Not a system or a platform.** It's a folder. Change anything.
 - **Not a cloud.** The archive is stored on your machine, and sources run there too, on your own sign-ins and exports. What an agent reads from it can go to that agent's model provider, like anything else the agent reads. Remote MCP for ChatGPT and claude.ai on the web is on the list, and it'll be your choice, per client.
