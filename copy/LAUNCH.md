@@ -1,4 +1,6 @@
-# commonplace launch
+# commonplace launch drafts for v0.1.0
+
+These drafts and video notes describe the original Kyoto demo. For the current defaults, commands and recipe example, use [the site copy](SITE.md).
 
 The X post, two alternates, and the launch video in beats. The post is in Bassim's own voice: lowercase, plain, says it's good without dressing it up. The link goes in the first reply so the post itself gets the reach.
 
@@ -75,4 +77,4 @@ a template you own. ~1,400 lines, zero deps, sqlite, mit. github, imessage, x, m
 
 Cut for a 60-second version: drop 04 and 09.
 
-*(Every terminal line is real output of commonplace v0.1.0 on the made-up archive in `demo/`, the same one the site's terminals show. Nothing in the video may show a source that isn't built in today as if it were running: the only source not built in, Chrome history, is shown being written by the agent.)*
+*(Every terminal line is real output of commonplace v0.1.0 on the fictional Kyoto archive used for that release. Nothing in the video may show a source that isn't built in today as if it were running: the only source not built in, Chrome history, is shown being written by the agent.)*

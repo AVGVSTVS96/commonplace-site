@@ -1,25 +1,9 @@
-$ commonplace sync
-source            snapshot             things   events    links redacted
-imessage          2026-11-12                2        3        0        0
-imessage          2026-11-13                2        1        0        0
-imessage          2026-11-14                2        1        0        0
-github            2026-11-12                3        2        1        0
-github            2026-11-13                3        2        1        0
-github            2026-11-14                2        1        1        0
-prompts           2026-11-12                2        3        0        0
-prompts           2026-11-13                1        1        0        0
-prompts           2026-11-14                1        1        0        0
-x                 2026-11-12                4        4        0        0
-x                 2026-11-13                2        2        0        0
-x                 2026-11-14                0        0        0        0
-takeout           2026-11-13                5        5        0        0
-raindrop          2026-11-11                3        3        0        0
-chrome            2026-11-14                3        3        0        0
+$ commonplace search waffles --source chrome --verb visited
+2026-08-15  visited  [chrome]  chrome:4181
+  Item  Cardamom «waffles»
+  https://example.org/waffles
 
-commonplace.db  21 things · 28 events · 1 links
-
-$ commonplace timeline --verb visited --limit 3
-2026-11-14  visited     chrome:4182  (prefers-color-scheme - CSS | MDN)
-2026-11-13  visited     chrome:4181  (Kyoto by train: is the JR Pass worth it?)
-            Which passes pay off for Kyoto, Osaka and Nara day trips
-2026-11-13  visited     chrome:4180  (Tide Predictions - NOAA Tides & Currents)
+$ commonplace search waffles --source raindrop --verb saved
+2026-08-10  saved  [raindrop]  saved:raindrop:4204d6a8421ffdeb
+  Item  Cardamom «waffles»
+  https://example.org/waffles

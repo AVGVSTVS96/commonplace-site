@@ -1,30 +1,49 @@
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  cpSync,
+  mkdirSync,
+  mkdtempDisposableSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 
 import { $ } from "bun";
 
-import { fixture, today } from "./fixture.ts";
+import { fixture } from "./fixture.ts";
 
-const commonplaceTag = "v0.1.0";
 const here = import.meta.dir;
-const work = mkdtempSync(`${tmpdir()}/commonplace-demo-`);
-const [clone, code, data, home] = [`${work}/clone`, `${work}/repo`, `${work}/data`, `${work}/home`];
-const repo = process.argv[2] ?? clone;
+const repo = process.argv.at(2);
 
-if (repo === clone) {
-  await $`git clone --quiet --depth 1 --branch ${commonplaceTag} https://github.com/AVGVSTVS96/commonplace ${clone}`;
+if (repo === undefined) {
+  throw new Error("Pass a trusted public commonplace checkout, e.g. bun run demo ../commonplace");
 }
+
+using temp = mkdtempDisposableSync(`${tmpdir()}/commonplace-demo-`);
+const code = `${temp.path}/repo`;
+const data = `${temp.path}/data`;
+const home = `${temp.path}/home`;
+
+mkdirSync(home);
 
 mkdirSync(code);
 
-await $`git -C ${repo} archive HEAD src sources package.json | tar -x -C ${code}`;
+for (const file of ["src", "sources", "package.json"]) {
+  cpSync(`${repo}/${file}`, `${code}/${file}`, { recursive: true });
+}
+
+for (const file of [
+  "raindrop/2026-08-15/bookmarks.csv",
+  "takeout/2026-08-15/My Activity/Search/MyActivity.json",
+]) {
+  cpSync(`${repo}/examples/raw/${file}`, `${data}/raw/${file}`);
+}
 
 copyFileSync(`${here}/commonplace.config.ts`, `${code}/commonplace.config.ts`);
 
-fixture(data, home);
-
 const cli = async (...args: readonly string[]) => {
   const run = Bun.spawn([process.execPath, `${code}/src/cli.ts`, ...args], {
+    cwd: code,
     env: { PATH: "/usr/bin:/bin", HOME: home, TZ: "UTC", COMMONPLACE_DATA: data },
     stdout: "pipe",
     stderr: "pipe",
@@ -53,7 +72,7 @@ interface Hit {
 interface Ran {
   readonly command: string;
   readonly out: string;
-  readonly hits: readonly Hit[] | null;
+  readonly hits: readonly Hit[];
 }
 
 const isHit = (value: unknown): value is Hit =>
@@ -72,10 +91,8 @@ const hitsOf = async (args: readonly string[]): Promise<readonly Hit[]> => {
   const { out } = await cli(...args, "--json");
   const hits: unknown = JSON.parse(out);
 
-  if (!Array.isArray(hits) || !hits.every(isHit)) {
-    throw new Error(
-      `commonplace ${args.join(" ")} --json printed something other than hits:\n${out}`,
-    );
+  if (!Array.isArray(hits) || hits.length === 0 || !hits.every(isHit)) {
+    throw new Error(`commonplace ${args.join(" ")} --json expected at least one result:\n${out}`);
   }
 
   return hits;
@@ -86,9 +103,8 @@ const session = async (...commands: readonly (readonly string[])[]): Promise<rea
 
   for (const args of commands) {
     const shown = args.map((arg) => (/\s/u.test(arg) ? `"${arg}"` : arg)).join(" ");
-    const listed = args[0] === "search" || args[0] === "timeline";
     const { out } = await cli(...args);
-    done.push({ command: `commonplace ${shown}`, out, hits: listed ? await hitsOf(args) : null });
+    done.push({ command: `commonplace ${shown}`, out, hits: await hitsOf(args) });
   }
 
   return done;
@@ -96,19 +112,18 @@ const session = async (...commands: readonly (readonly string[])[]): Promise<rea
 
 await cli("build");
 
-const hero = await session(
-  ["search", "kyoto", "--limit", "5"],
-  ["timeline", "--limit", "3"],
-  ["stats"],
-);
+const hero = await session(["search", "cardamom"], ["timeline"]);
+
+fixture(data, home);
+
+await cli("build");
 
 const why = await session(
-  ["search", "packing list"],
-  ["search", "kyoto april"],
-  ["search", "fushimi"],
+  ["search", "birthday", "--source", "raindrop"],
+  ["search", "waffles", "--source", "imessage"],
 );
 
-const [ledger] = await session(["timeline", "--limit", "12"]);
+const ledger = await hitsOf(["timeline", "--limit", "12"]);
 
 copyFileSync(`${here}/sources/chrome.ts`, `${code}/sources/chrome.ts`);
 
@@ -130,12 +145,12 @@ if (fetched.join(",") !== "fetch chrome") {
   throw new Error(`sync fetched more than chrome:\n${synced.err}`);
 }
 
-const added = await session(["timeline", "--verb", "visited", "--limit", "3"]);
-const chromeLines = readFileSync(`${here}/sources/chrome.ts`, "utf-8").trimEnd().split("\n").length;
+const added = await session(
+  ["search", "waffles", "--source", "chrome", "--verb", "visited"],
+  ["search", "waffles", "--source", "raindrop", "--verb", "saved"],
+);
 
-await $`chmod -R u+w ${work}`;
-
-rmSync(work, { recursive: true });
+await $`chmod -R u+w ${data}/raw/chrome`;
 
 const plain = (s: readonly Ran[]) =>
   s.map(({ command, out }) => `$ ${command}\n${out}`).join("\n\n");
@@ -146,10 +161,7 @@ writeFileSync(`${here}/out/hero.txt`, `${plain(hero)}\n`);
 
 writeFileSync(`${here}/out/why.txt`, `${plain(why)}\n`);
 
-writeFileSync(
-  `${here}/out/add-source.txt`,
-  `$ commonplace sync\n${synced.out}\n\n${plain(added)}\n`,
-);
+writeFileSync(`${here}/out/add-source.txt`, `${plain(added)}\n`);
 
 const escape = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -157,45 +169,18 @@ const escape = (text: string) =>
 const snippet = (line: string) =>
   `<span class="d">${escape(line).replaceAll(/«(?<hit>.*?)»/gu, '<span class="hl">$<hit></span>')}</span>`;
 
-const latest = /^(?<head>\S+ +latest )(?<date>\S+)(?<rest>.*)$/u;
+const markup = ({ out, hits }: Ran) =>
+  out.split("\n").map((line) => {
+    const id = hits.find((hit) => line.includes(hit.id))?.id;
 
-const markup = ({ out, hits }: Ran): string[] => {
-  const lines = out.split("\n");
+    if (id === undefined) {
+      return snippet(line);
+    }
 
-  if (hits === null) {
-    return lines.map((line) => {
-      const [, head = "", date = "", rest = ""] = latest.exec(line) ?? [];
+    const start = line.indexOf(id);
 
-      return head === ""
-        ? `<span class="d">${escape(line)}</span>`
-        : `${escape(head)}${date === today ? `<b class="now">${date}</b>` : date}${escape(rest)}`;
-    });
-  }
-
-  let next = 0;
-
-  const take = () => {
-    const line = lines[next] ?? "";
-    next += 1;
-
-    return line;
-  };
-
-  const marked = hits.flatMap((hit) => {
-    const line = take();
-    const at = line.indexOf(hit.id);
-    const title = line.slice(at + hit.id.length);
-    const first = `${escape(line.slice(0, at))}<span class="id">${escape(hit.id)}</span>${title === "" ? "" : `  <span class="d ti">${escape(title.slice(2))}</span>`}`;
-
-    return hit.text === null ? [first] : [first, snippet(take())];
+    return `${escape(line.slice(0, start))}<span class="id">${escape(id)}</span>${escape(line.slice(start + id.length))}`;
   });
-
-  if (next !== lines.length) {
-    throw new Error(`the hits of ${hits.length} don't match the printed lines:\n${out}`);
-  }
-
-  return marked;
-};
 
 const heroLines = [
   ...hero.flatMap((ran, i) => [
@@ -216,30 +201,19 @@ const agent = (says: readonly string[], ran: readonly string[]) =>
 const ran = (s: readonly Ran[]) =>
   s.flatMap((r) => [`<b class="p">$</b> ${escape(r.command)}`, ...markup(r)]);
 
-const said = new Set([
-  "sent",
-  "received",
-  "prompted",
-  "posted",
-  "committed",
-  "reviewed",
-  "commented",
-]);
-
-const clip = (text: string) =>
-  text.length > 90 ? `${text.slice(0, 90).replace(/\W*\s+\S*$/u, "")}…` : text;
+const said = new Set(["sent", "received", "prompted"]);
 
 const blocks = {
   hero: heroLines,
-  ledger: (ledger?.hits ?? []).map(
+  ledger: ledger.map(
     (hit) =>
-      `<li><b>${hit.what}</b><span>${escape(hit.title !== null && !said.has(hit.what) ? hit.title : `“${clip(hit.text ?? "")}”`)}</span></li>`,
+      `<li><b>${hit.what}</b><span>${escape(hit.title !== null && !said.has(hit.what) ? hit.title : `“${hit.text ?? ""}”`)}</span></li>`,
   ),
   why: agent([], ran(why)),
   "add-source": agent(
     [
-      `found Chrome's history and wrote <span class="id">sources/chrome.ts</span> <span class="d">(${chromeLines} lines)</span>`,
-      `added it to <span class="id">commonplace.config.ts</span> and ran <span class="id">commonplace sync</span>`,
+      `I wrote <span class="id">sources/chrome.ts</span> and added it to <span class="id">commonplace.config.ts</span>.`,
+      `I ran <span class="id">commonplace sync</span> and checked the recipe in both sources.`,
     ],
     ran(added),
   ),
@@ -263,4 +237,4 @@ for (const [name, lines] of Object.entries(blocks)) {
 
 writeFileSync(page, html);
 
-console.log(`demo/out/ and site/index.html: the real output for ${today}`);
+console.log("Updated demo/out/ and site/index.html from the sample archive.");

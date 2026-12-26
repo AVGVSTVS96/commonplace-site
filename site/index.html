@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>commonplace · your personal data kit for agents</title>
-<meta name="description" content="Your personal data kit for agents. commonplace brings your accounts, local files and exports into one archive on your machine, and your agents search it through a CLI or MCP server. A template you own, MIT.">
+<meta name="description" content="Choose which bookmarks, messages and prompts to keep in a private archive on your machine. Search across apps with the CLI or connect an agent through MCP.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#e9ecef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#08090b" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="commonplace · your personal data kit for agents">
-<meta property="og:description" content="Your personal data, searchable by your agents. Accounts, local files and exports in one archive on your machine, read through a CLI or MCP server. A template you own, MIT.">
+<meta property="og:description" content="A private archive your agents can search. Bring the bookmarks, messages and prompts you choose into one local archive. Try it with two sample exports.">
 <meta property="og:type" content="website">
+<meta property="og:image:alt" content="commonplace, a private archive your agents can search. Two exports, one recipe.">
 <meta property="og:image" content="https://commonplace-eight-sable.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://commonplace-eight-sable.vercel.app/og.png">
@@ -41,7 +42,7 @@
 <main id="top">
 
 <section class="sheet" aria-labelledby="hero-title">
-  <p class="strip"><span>1 archive: texts, saves, videos, searches, posts, code, prompts</span><span>MIT, and a template you own</span></p>
+  <p class="strip"><span>Bookmarks · messages · searches · prompts</span><span>Open source · MIT</span></p>
   <div class="band">
     <p class="lockup"><a href="#top" class="word"><svg aria-hidden="true"><use href="#mark"/></svg>commonplace</a><span class="tagline">your personal data kit for agents</span></p>
     <nav aria-label="Sections">
@@ -54,108 +55,93 @@
   </div>
   <div class="left">
     <div class="hero">
-      <h1 id="hero-title">Your personal data, searchable by your agents.</h1>
-      <p class="sub">Bring accounts, local files and exports into one archive on your machine. Connect agents through the CLI or MCP.</p>
-      <p class="more">Ask your coding agent to add another source. It writes the code in your repo.</p>
+      <h1 id="hero-title">A private archive your agents can search.</h1>
+      <p class="sub">Choose which bookmarks, messages and prompts to keep on your machine. Search across them in the terminal or connect an agent through MCP.</p>
+      <p class="more">“What was that cardamom recipe I saved for Dad’s birthday? What did I want to change?”</p>
       <div class="ctas">
-        <span class="br"><a class="btn" href="https://github.com/new?template_name=commonplace&amp;template_owner=AVGVSTVS96">Use this template</a></span>
+        <span class="br"><a class="btn" href="#start">Try the example</a></span>
         <a class="link" href="https://github.com/AVGVSTVS96/commonplace">Read the source <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
       </div>
     </div>
-    <div class="figure"><b>~1,400</b><div><strong>lines in the core</strong><p>0 runtime packages: Bun and its SQLite</p></div></div>
+    <div class="figure"><b>2 → 1</b><div><strong>Cardamom waffles.</strong><p>“For Dad’s birthday. Double the orange zest.”</p></div></div>
   </div>
   <div class="right">
-    <figure class="plate term hero-term">
-      <figcaption class="plate-head"><b>~/my-commonplace</b><span>bash</span></figcaption>
+    <figure class="plate term wrap hero-term">
+      <figcaption class="plate-head"><b>Two exports, one recipe</b><span>Takeout + Raindrop</span></figcaption>
       <div class="term-body">
 <!-- demo:hero -->
-<span class="line cmd"><b class="p">$</b> <span class="t">commonplace search kyoto --limit 5</span></span>
-<span class="line">2026-11-13  chat        <span class="id">chat:imessage:iMessage;+;chat482913570</span>  <span class="d ti">(kyoto crew)</span></span>
-<span class="line"><span class="d">            <span class="hl">kyoto</span> crew</span></span>
-<span class="line">2026-11-12  query       <span class="id">query:ryokan kyoto</span>  <span class="d ti">(ryokan kyoto)</span></span>
-<span class="line"><span class="d">            ryokan <span class="hl">kyoto</span></span></span>
-<span class="line">2026-11-11  url         <span class="id">url:japan-guide.com/railpass/kyoto</span>  <span class="d ti">(Kyoto by train: is the JR Pass worth it?)</span></span>
-<span class="line"><span class="d">            <span class="hl">Kyoto</span> by train: is the JR Pass worth it?</span></span>
-<span class="line">2026-11-08  prompted    <span class="id">prompts:26348b2f071effb3</span>  <span class="d ti">(trips)</span></span>
-<span class="line"><span class="d">            cheapest way from kansai airport to <span class="hl">kyoto</span> with two bags</span></span>
-<span class="line">2026-11-13  received    <span class="id">imessage:6B2E1F0A-3C4D-4E5F-8A9B-0C1D2E3F4A54</span>  <span class="d ti">(kyoto crew)</span></span>
-<span class="line"><span class="d">            found a ramen counter by <span class="hl">kyoto</span> station that opens at 6am</span></span>
+<span class="line cmd"><b class="p">$</b> <span class="t">commonplace search cardamom</span></span>
+<span class="line">last activity 2026-08-10  url  [raindrop, takeout]  <span class="id">url:example.org/waffles</span></span>
+<span class="line"><span class="d">  <span class="hl">Cardamom</span> waffles</span></span>
+<span class="line"><span class="d">  https://example.org/waffles</span></span>
 <span class="line gap"></span>
-<span class="line cmd"><b class="p">$</b> <span class="t">commonplace timeline --limit 3</span></span>
-<span class="line">2026-11-14  prompted    <span class="id">prompts:beb29332c5155063</span>  <span class="d ti">(tidepool)</span></span>
-<span class="line"><span class="d">            the tide chart is unreadable in dark mode. follow the system theme, no toggle</span></span>
-<span class="line">2026-11-14  sent        <span class="id">imessage:6B2E1F0A-3C4D-4E5F-8A9B-0C1D2E3F4A55</span>  <span class="d ti">(+15550103)</span></span>
-<span class="line"><span class="d">            running late, save me a seat</span></span>
-<span class="line">2026-11-13  liked       <span class="id">liked:x:tweet:1846203117740000103</span></span>
-<span class="line"><span class="d">            a database in one file, with full-text search built in, on every phone you've ever owned</span></span>
-<span class="line gap"></span>
-<span class="line cmd"><b class="p">$</b> <span class="t">commonplace stats</span></span>
-<span class="line">github         latest <b class="now">2026-11-14</b>  3 snapshot(s)  2 things  3 events</span>
-<span class="line">imessage       latest <b class="now">2026-11-14</b>  3 snapshot(s)  2 things  5 events</span>
-<span class="line">prompts        latest <b class="now">2026-11-14</b>  3 snapshot(s)  3 things  5 events</span>
-<span class="line">raindrop       latest 2026-11-11  1 snapshot(s)  3 things  3 events</span>
-<span class="line">takeout        latest 2026-11-13  1 snapshot(s)  5 things  5 events</span>
-<span class="line">x              latest <b class="now">2026-11-14</b>  3 snapshot(s)  4 things  4 events</span>
-<span class="line"><span class="d">kinds  tweet 4 · session 3 · url 3 · chat 2 · query 2 · video 2 · place 1 · pr 1 · repo 1</span></span>
-<span class="line"><span class="d">verbs  saved 6 · prompted 5 · sent 3 · committed 2 · received 2 · searched 2 · watched 2 · liked 1 · opened 1 · posted 1</span></span>
+<span class="line cmd"><b class="p">$</b> <span class="t">commonplace timeline</span></span>
+<span class="line">2026-08-10  saved  [raindrop]  <span class="id">saved:raindrop:4204d6a8421ffdeb</span></span>
+<span class="line"><span class="d">  Item  Cardamom waffles</span></span>
+<span class="line"><span class="d">  Action  For Dad's birthday. Double the orange zest.</span></span>
+<span class="line"><span class="d">  https://example.org/waffles</span></span>
+<span class="line">2026-08-05  visited  [takeout]  <span class="id">takeout:532fa4e23220a2d989f7a893a4b4870709e15011</span></span>
+<span class="line"><span class="d">  Item  Cardamom waffles · Crisp edges and a soft center.</span></span>
+<span class="line"><span class="d">  https://www.example.org/waffles/?utm_source=newsletter</span></span>
 <span class="line gap"></span>
 <span class="line cmd end"><b class="p">$</b> <span class="t"></span><span class="cur"></span></span>
 <!-- /demo:hero -->
       </div>
     </figure>
   </div>
-  <p class="strip foot"><span>Real output from the shipped sources, run on a small made-up archive.</span><a href="https://github.com/AVGVSTVS96/commonplace">github.com/AVGVSTVS96/commonplace</a></p>
+  <p class="strip foot"><span>Real CLI output from fictional records. The conversations are examples.</span><a href="https://github.com/AVGVSTVS96/commonplace">github.com/AVGVSTVS96/commonplace</a></p>
 </section>
 
 <section class="sec" id="everything" aria-labelledby="everything-title">
   <div class="sec-head">
-    <div><p class="label"><b>01</b>Everything</p><h2 id="everything-title">Bring your history together.</h2><p class="line">Search messages, saved posts, watched videos and past prompts in one place. Add more sources with your agent.</p></div>
-    <div class="aside"><div class="shape" aria-hidden="true"><span>things</span><span>events</span><span>links</span></div><p class="small">One shape for all of it: things, events, links. Same page saved in two apps is one record.</p></div>
+    <div><p class="label"><b>01</b>Timeline</p><h2 id="everything-title">One breakfast, four sources.</h2><p class="line">With iMessage and prompts enabled, you can see the head count in a text and the request to scale the recipe in a past prompt.</p></div>
+    <div class="aside"><div class="shape" aria-hidden="true"><span>things</span><span>events</span><span>links</span></div><p class="small">A recipe is a thing. Visiting it and saving it are two events, each with its own date and source.</p></div>
   </div>
   <ol class="ledger" aria-label="The made-up archive's timeline, newest first">
 <!-- demo:ledger -->
-<li><b>prompted</b><span>“the tide chart is unreadable in dark mode. follow the system theme, no toggle”</span></li>
-<li><b>sent</b><span>“running late, save me a seat”</span></li>
-<li><b>liked</b><span>“a database in one file, with full-text search built in, on every phone you've ever owned”</span></li>
-<li><b>received</b><span>“found a ramen counter by kyoto station that opens at 6am”</span></li>
-<li><b>posted</b><span>“first pass at kerning the tidepool wordmark by hand. the r and n were fighting”</span></li>
-<li><b>committed</b><span>“Read tide tables in the station's local time”</span></li>
-<li><b>prompted</b><span>“add a test for the tide table parser, the noaa file with the blank rows”</span></li>
-<li><b>watched</b><span>Kyoto in three days, on foot</span></li>
-<li><b>searched</b><span>ryokan kyoto</span></li>
-<li><b>saved</b><span>“two weeks in kyoto and osaka. what worked: arashiyama before 8am, fushimi inari at dawn…”</span></li>
-<li><b>opened</b><span>Kern the wordmark by hand</span></li>
-<li><b>committed</b><span>“Kern the wordmark: r, n and the tail of the p”</span></li>
+<li><b>prompted</b><span>“how do i freeze the extra waffles so they stay crisp?”</span></li>
+<li><b>searched</b><span>blueberry farms near me</span></li>
+<li><b>received</b><span>“best waffles yet. blueberries instead of syrup next time?”</span></li>
+<li><b>sent</b><span>“dad, how were the waffles with double the zest?”</span></li>
+<li><b>prompted</b><span>“make a shopping list for saturday, i already have cardamom”</span></li>
+<li><b>watched</b><span>How to grind whole cardamom pods</span></li>
+<li><b>searched</b><span>how to keep waffles crisp</span></li>
+<li><b>prompted</b><span>“scale this batter from four servings to five”</span></li>
+<li><b>received</b><span>“yes! i'll bring coffee for five”</span></li>
+<li><b>sent</b><span>“birthday breakfast at my place on saturday?”</span></li>
+<li><b>saved</b><span>Cardamom waffles</span></li>
+<li><b>visited</b><span>Cardamom waffles</span></li>
 <!-- /demo:ledger -->
   </ol>
 </section>
 
 <section class="sec" id="why" aria-labelledby="why-title">
   <div class="sec-head">
-    <div><p class="label"><b>02</b>Why</p><h2 id="why-title">Let your agent look up the history behind your request.</h2><p class="line">It can find what you saved, what you said and how you asked last time.</p></div>
-    <div class="aside"><p class="closing">The more an agent can look up, the less you have to say, and the more you can hand it.</p></div>
+    <div><p class="label"><b>02</b>Ask an agent</p><h2 id="why-title">What did Dad want next time?</h2><p class="line">The Raindrop note says what you planned. His reply in Messages tells you how it went.</p></div>
+    <div class="aside"><p class="closing">Ask your agent to show the records behind its answer.</p></div>
   </div>
   <div class="sec-body">
-    <figure class="plate term chat">
-      <figcaption class="plate-head"><b>claude</b><span>bash · commonplace</span></figcaption>
+    <figure class="plate term chat wrap">
+      <figcaption class="plate-head"><b>Example conversation</b><span>bash · commonplace</span></figcaption>
       <div class="term-body">
-<span class="line say"><i class="who you">you</i>make me a packing list for kyoto</span>
+<span class="line say"><i class="who you">you</i>I’m making Dad’s birthday waffles again. What should I keep, and what did he want to change?</span>
 <span class="line gap"></span>
 <!-- demo:why -->
-<span class="line"><i class="who">agent</i><b class="p">$</b> commonplace search "packing list"</span>
-<span class="line"><i class="who"></i>2026-06-02  prompted    <span class="id">prompts:7e5f78a55710462f</span>  <span class="d ti">(trips)</span></span>
-<span class="line"><i class="who"></i><span class="d">            <span class="hl">packing</span> <span class="hl">list</span> for lisbon. carry-on only, i never check a bag</span></span>
-<span class="line"><i class="who"></i><b class="p">$</b> commonplace search "kyoto april"</span>
-<span class="line"><i class="who"></i>2026-11-10  received    <span class="id">imessage:6B2E1F0A-3C4D-4E5F-8A9B-0C1D2E3F4A51</span>  <span class="d ti">(kyoto crew)</span></span>
-<span class="line"><i class="who"></i><span class="d">            ryokan in <span class="hl">kyoto</span> is booked! <span class="hl">april</span> 14 to 18, right by the philosopher's path</span></span>
-<span class="line"><i class="who"></i><b class="p">$</b> commonplace search fushimi</span>
-<span class="line"><i class="who"></i>2026-11-10  place       <span class="id">place:17291468421904536081</span>  <span class="d ti">(Fushimi Inari Taisha)</span></span>
-<span class="line"><i class="who"></i><span class="d">            <span class="hl">Fushimi</span> Inari Taisha</span></span>
-<span class="line"><i class="who"></i>2026-11-12  tweet       <span class="id">x:tweet:1846203117740000102</span></span>
-<span class="line"><i class="who"></i><span class="d">            …arashiyama before 8am, <span class="hl">fushimi</span> inari at dawn (two hours of stairs, wear real shoes), one ryokan night is plenty</span></span>
+<span class="line"><i class="who">agent</i><b class="p">$</b> commonplace search birthday --source raindrop</span>
+<span class="line"><i class="who"></i>2026-08-10  saved  [raindrop]  <span class="id">saved:raindrop:4204d6a8421ffdeb</span></span>
+<span class="line"><i class="who"></i><span class="d">  Item  Cardamom waffles</span></span>
+<span class="line"><i class="who"></i><span class="d">  Action  For Dad's <span class="hl">birthday</span>. Double the orange zest.</span></span>
+<span class="line"><i class="who"></i><span class="d">  https://example.org/waffles</span></span>
+<span class="line"><i class="who"></i><b class="p">$</b> commonplace search waffles --source imessage</span>
+<span class="line"><i class="who"></i>2026-08-15  received  [imessage]  <span class="id">imessage:6B2E1F0A-3C4D-4E5F-8A9B-0C1D2E3F4A53</span></span>
+<span class="line"><i class="who"></i><span class="d">  Item  +15550101</span></span>
+<span class="line"><i class="who"></i><span class="d">  Action  best <span class="hl">waffles</span> yet. blueberries instead of syrup next time?</span></span>
+<span class="line"><i class="who"></i>2026-08-15  sent  [imessage]  <span class="id">imessage:6B2E1F0A-3C4D-4E5F-8A9B-0C1D2E3F4A52</span></span>
+<span class="line"><i class="who"></i><span class="d">  Item  +15550101</span></span>
+<span class="line"><i class="who"></i><span class="d">  Action  dad, how were the <span class="hl">waffles</span> with double the zest?</span></span>
 <!-- /demo:why -->
 <span class="line gap"></span>
-<span class="line say"><i class="who">agent</i>Carry-on only, like your Lisbon list. You're in Kyoto April 14 to 18, so five days of clothes, and real shoes for the two hours of stairs at Fushimi Inari. Want it as a checklist?</span>
+<span class="line say"><i class="who">agent</i>Double the orange zest again, just as you wrote on August 10. In his August 15 text, Dad asked for blueberries instead of syrup.</span>
       </div>
     </figure>
   </div>
@@ -163,35 +149,37 @@
 
 <section class="sec" id="sources" aria-labelledby="sources-title">
   <div class="sec-head">
-    <div><p class="label"><b>03</b>Sources</p><h2 id="sources-title">Sources, by how much setup they need.</h2><p class="line">Eight ship today: five fetch on their own and three read an export you download. Your agent can write more.</p></div>
+    <div><p class="label"><b>03</b>Sources</p><h2 id="sources-title">Start with one export.</h2><p class="line">The default setup reads only exports you supply. To include an account or a local app, add it to <code>commonplace.config.ts</code>.</p></div>
     <div class="aside">
-      <div class="count"><b>8</b><span class="small">ship today</span></div>
-      <div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="w"></i><i class="w"></i></div>
-      <div class="legend small"><span>Built in</span><span class="e">From an export</span><span class="w">Written by your agent</span></div>
+      <div class="count"><b>9</b><span class="small">sources included</span></div>
+      <div class="cells" aria-hidden="true"><i class="e"></i><i class="e"></i><i class="e"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="w"></i></div>
+      <div class="legend small"><span class="e">Exports</span><span>Opt-in</span><span class="w">Custom</span></div>
     </div>
   </div>
   <div class="tiers">
     <div class="tier">
-      <h3><span>Built in</span><span>5</span></h3>
-      <dl>
-        <div class="row"><dt>github</dt><dd>your pull requests, issues, reviews, review comments, stars and commits</dd><dd class="needs"><code>gh</code> signed in</dd></div>
-        <div class="row"><dt>prompts</dt><dd>every prompt you typed into Claude Code, Codex and Pi, or sent from chat apps</dd><dd class="needs">nothing, read from disk</dd></div>
-        <div class="row"><dt>imessage</dt><dd>your conversations</dd><dd class="needs">macOS, Full Disk Access</dd></div>
-        <div class="row"><dt>x</dt><dd>your bookmarks with their folders, likes, posts and replies</dd><dd class="needs"><code>agent-browser</code>, <a href="https://github.com/AVGVSTVS96/commonplace#x">signed in to X</a>. No paid API key.</dd></div>
-        <div class="row"><dt>mail</dt><dd>every message you sent and received, from any provider with IMAP</dd><dd class="needs">an app password in <code>~/.netrc</code>, <a href="https://github.com/AVGVSTVS96/commonplace#mail">set up</a></dd></div>
-      </dl>
-    </div>
-    <div class="tier">
       <h3><span>From an export</span><span>3</span></h3>
       <dl>
-        <div class="row"><dt>takeout</dt><dd>searches, YouTube watches, comments and playlists, Maps places, Chrome</dd><dd class="needs">Google Takeout, My Activity as JSON</dd></div>
-        <div class="row"><dt>x-archive</dt><dd>every post, like, follow, DM and Grok chat</dd><dd class="needs">the archive from X's settings</dd></div>
-        <div class="row"><dt>raindrop</dt><dd>bookmarks, collections, tags and highlights</dd><dd class="needs">Raindrop's CSV backup</dd></div>
+        <div class="row"><dt>raindrop</dt><dd>bookmarks, folders, tags, notes and highlights</dd><dd class="needs">Raindrop CSV backup</dd></div>
+        <div class="row"><dt>takeout</dt><dd>searches, videos watched, YouTube playlists and comments, saved places and visits</dd><dd class="needs">Google Takeout with My Activity in JSON</dd></div>
+        <div class="row"><dt>x-archive</dt><dd>posts, likes, follows, direct messages and Grok chats</dd><dd class="needs">archive from X settings</dd></div>
+      </dl>
+      <p>Copy an export into a dated folder under <code>data/raw/</code>. <a href="https://github.com/AVGVSTVS96/commonplace#sources">See the file paths</a>.</p>
+    </div>
+    <div class="tier">
+      <h3><span>Opt-in sources</span><span>6</span></h3>
+      <dl>
+        <div class="row"><dt>github</dt><dd>pull requests, issues, reviews, stars and local commits</dd><dd class="needs"><code>gh</code> signed in</dd></div>
+        <div class="row"><dt>prompts</dt><dd>prompts you sent to Claude Code, Codex and Pi</dd><dd class="needs">local session files or SSH</dd></div>
+        <div class="row"><dt>imessage</dt><dd>iMessage and SMS conversations</dd><dd class="needs">macOS, Full Disk Access</dd></div>
+        <div class="row"><dt>mail</dt><dd>mail from selected IMAP folders</dd><dd class="needs"><a href="https://github.com/AVGVSTVS96/commonplace#mail">IMAP credentials</a></dd></div>
+        <div class="row"><dt>x</dt><dd>bookmarks, folders, likes, posts and replies</dd><dd class="needs"><code>agent-browser</code> <a href="https://github.com/AVGVSTVS96/commonplace#x">signed in to X</a></dd></div>
+        <div class="row"><dt>pigeon</dt><dd>chats and contacts from the services you use with Pigeon</dd><dd class="needs"><a href="https://github.com/AVGVSTVS96/pigeon">Pigeon</a> locally or over SSH</dd></div>
       </dl>
     </div>
     <div class="tier">
-      <h3><span>Written by your agent</span><span>any</span></h3>
-      <p>Anything with an export, a local database, an API or a CLI. Ask your agent, and the <code>add-source</code> skill has it write the source, run it and check what landed: one file in your repo.</p>
+      <h3><span>Custom sources</span><span>+</span></h3>
+      <p>Ask a coding agent to follow the <a href="https://github.com/AVGVSTVS96/commonplace#add-a-source"><code>add-source</code> skill</a>. It can write a TypeScript file in your copy, run it and check the results. These are ideas for custom sources.</p>
       <dl class="chips">
         <div><dt>Money</dt><dd><span>bank and card CSV exports</span><span>Apple Card</span><span>receipts in Gmail</span></dd></div>
         <div><dt>Browsing</dt><dd><span>Chrome</span><span>Safari</span><span>Firefox</span><span>Edge</span><span>Arc</span><span>any other browser</span></dd></div>
@@ -204,106 +192,114 @@
     </div>
   </div>
   <div class="sec-body agent">
-    <figure class="plate term chat">
-        <figcaption class="plate-head"><b>claude</b><span>skill · add-source</span></figcaption>
+    <figure class="plate term chat wrap">
+        <figcaption class="plate-head"><b>Example conversation</b><span>skill · add-source</span></figcaption>
         <div class="term-body">
-<span class="line say"><i class="who you">you</i>add my browser history to commonplace</span>
+<span class="line say"><i class="who you">you</i>Add my Chrome history. Show me a page I visited and bookmarked.</span>
 <span class="line gap"></span>
 <!-- demo:add-source -->
-<span class="line say"><i class="who">agent</i>found Chrome's history and wrote <span class="id">sources/chrome.ts</span> <span class="d">(58 lines)</span></span>
-<span class="line say"><i class="who"></i>added it to <span class="id">commonplace.config.ts</span> and ran <span class="id">commonplace sync</span></span>
-<span class="line"><i class="who"></i><b class="p">$</b> commonplace timeline --verb visited --limit 3</span>
-<span class="line"><i class="who"></i>2026-11-14  visited     <span class="id">chrome:4182</span>  <span class="d ti">(prefers-color-scheme - CSS | MDN)</span></span>
-<span class="line"><i class="who"></i>2026-11-13  visited     <span class="id">chrome:4181</span>  <span class="d ti">(Kyoto by train: is the JR Pass worth it?)</span></span>
-<span class="line"><i class="who"></i><span class="d">            Which passes pay off for Kyoto, Osaka and Nara day trips</span></span>
-<span class="line"><i class="who"></i>2026-11-13  visited     <span class="id">chrome:4180</span>  <span class="d ti">(Tide Predictions - NOAA Tides &amp; Currents)</span></span>
+<span class="line say"><i class="who">agent</i>I wrote <span class="id">sources/chrome.ts</span> and added it to <span class="id">commonplace.config.ts</span>.</span>
+<span class="line say"><i class="who"></i>I ran <span class="id">commonplace sync</span> and checked the recipe in both sources.</span>
+<span class="line"><i class="who"></i><b class="p">$</b> commonplace search waffles --source chrome --verb visited</span>
+<span class="line"><i class="who"></i>2026-08-15  visited  [chrome]  <span class="id">chrome:4181</span></span>
+<span class="line"><i class="who"></i><span class="d">  Item  Cardamom <span class="hl">waffles</span></span></span>
+<span class="line"><i class="who"></i><span class="d">  https://example.org/waffles</span></span>
+<span class="line"><i class="who"></i><b class="p">$</b> commonplace search waffles --source raindrop --verb saved</span>
+<span class="line"><i class="who"></i>2026-08-10  saved  [raindrop]  <span class="id">saved:raindrop:4204d6a8421ffdeb</span></span>
+<span class="line"><i class="who"></i><span class="d">  Item  Cardamom <span class="hl">waffles</span></span></span>
+<span class="line"><i class="who"></i><span class="d">  https://example.org/waffles</span></span>
 <!-- /demo:add-source -->
         </div>
       </figure>
-    <p class="small">Any coding agent with file and terminal access can follow the skill, not just Claude Code.</p>
+    <p class="small">This example uses a custom Chrome source and a fictional browser profile. The built-in Takeout reader finds visits in Google’s My Activity JSON files.</p>
   </div>
 </section>
 
 <section class="sec" id="how" aria-labelledby="how-title">
   <div class="sec-head">
-    <div><p class="label"><b>04</b>How it works</p><h2 id="how-title">Keep the snapshots. Rebuild the archive.</h2></div>
-    <div class="aside"><p class="line">Sources save dated snapshots. Build combines them in SQLite. Agents search through read-only tools.</p></div>
+    <div><p class="label"><b>04</b>How it works</p><h2 id="how-title">Keep the snapshots. Rebuild the index.</h2></div>
+    <div class="aside"><p class="line">Search covers the history you’ve indexed. Use <code>stats</code> to check each source’s latest snapshot and any failures.</p></div>
   </div>
   <div class="split">
     <figure class="flow" aria-label="Your accounts, local files and exports, fetched into dated snapshots in data/raw, built into commonplace.db, read through the CLI and MCP">
       <div class="node soft"><b>your data</b><span>accounts, local files, exports</span></div>
-      <div class="wire"><span>fetch: one dated snapshot per source per day</span></div>
-      <div class="node"><b>data/raw/</b><span>read-only, kept forever, never in git</span><pre class="snapshots">├ github/
-│ ├ 2026-11-12/
-│ ├ 2026-11-13/
-│ └ <span class="r">2026-11-14/</span>
-├ prompts/
-│ └ <span class="r">2026-11-14/</span>
-└ imessage/
-  └ <span class="r">2026-11-14/</span></pre></div>
-      <div class="wire"><span>build: replay every snapshot, redact as you go</span></div>
+      <div class="wire"><span>import an export or fetch a snapshot</span></div>
+      <div class="node"><b>data/raw/</b><span>dated snapshots, ignored by Git</span><pre class="snapshots">├ takeout/
+│ ├ 2026-08-15/
+│ └ <span class="r">2026-08-16/</span>
+├ raindrop/
+│ └ <span class="r">2026-08-15/</span>
+├ imessage/
+│ └ <span class="r">2026-08-16/</span>
+└ prompts/
+  └ <span class="r">2026-08-16/</span></pre></div>
+      <div class="wire"><span>build the index with your redaction rules</span></div>
       <div class="node"><b>commonplace.db</b><span>things · events · links · search</span></div>
       <div class="wire"><span></span></div>
-      <div class="node door"><b>commonplace</b><span>CLI ── search · timeline · show · stats</span><b class="mcp">└── mcp</b><span>Claude Code, Codex, Claude Desktop, any MCP client</span></div>
+      <div class="node door"><b>commonplace</b><span>CLI ── search · timeline · show · stats</span><b class="mcp">└── mcp</b><span>Claude Code, Codex and other local MCP clients</span></div>
     </figure>
     <ol class="steps">
-      <li><b>1</b><div><h3>Fetch.</h3><p><code>commonplace sync</code> takes one snapshot per source per day into <code>data/raw/&lt;source&gt;/&lt;date&gt;/</code>. Each one is written through a <code>.partial</code> directory and made read-only, so a crash never leaves half a snapshot. On a Mac, <code>commonplace install</code> runs it at login and when Messages changes, and the Claude Code plugin runs it when a session ends. A source with today's snapshot waits for tomorrow, unless its <code>every</code> sets a faster pace; an export source updates when you add a newer export.</p></div></li>
-      <li><b>2</b><div><h3>Build.</h3><p>Every build starts from empty and replays every snapshot into one SQLite database. The same <code>raw/</code> always gives the same database, so you can fix a source and rebuild years of history.</p></div></li>
-      <li><b>3</b><div><h3>Read.</h3><p>The CLI and the MCP server read the same store, read-only: <code>search</code>, <code>timeline</code>, <code>show</code>, <code>stats</code>, and <code>sql</code> for you.</p></div></li>
+      <li><b>1</b><div><h3>Collect.</h3><p>Copy exports into dated folders. Run <code>commonplace sync</code> to pick up new files and fetch any sources you’ve enabled that are due, usually once a day.</p></div></li>
+      <li><b>2</b><div><h3>Build.</h3><p><code>commonplace build</code> reads the snapshots for your chosen sources and creates a SQLite database. Change a source or a rule and rebuild from the same files.</p></div></li>
+      <li><b>3</b><div><h3>Check the original.</h3><p>The CLI and MCP server search the same archive. Pass a result’s ID to <code>show</code> to check the record, its source and the original link when available.</p></div></li>
+      <li><b>4</b><div><h3>Search past agent sessions.</h3><p>The <code>prompts()</code> source archives prompts. <a href="https://github.com/AVGVSTVS96/commonplace#search-past-agent-sessions">Session search</a> reads local transcripts outside archive redaction. It’s off by default. Choose <code>sessions: [codex]</code> for Codex alone. Each MCP client also needs <code>--sessions</code>.</p></div></li>
     </ol>
   </div>
 </section>
 
 <section class="sec" id="privacy" aria-labelledby="privacy-title">
   <div class="sec-head">
-    <div><p class="label"><b>05</b>Privacy</p><h2 id="privacy-title">Choose what you collect and expose.</h2></div>
-    <div class="aside"><p class="line">Data stays in your local <code>data/</code> folder, which the template keeps out of git. Connected agents can read everything in the built archive, and may send what they read to their model provider.</p></div>
+    <div><p class="label"><b>05</b>Privacy</p><h2 id="privacy-title">Choose what your agent can read.</h2></div>
+    <div class="aside"><p class="line">Git ignores the local <code>data/</code> folder. A connected agent can search the whole built archive and may send results to its model provider. Shell access can also let it read raw files.</p></div>
   </div>
   <div class="split config" data-hl="sources">
     <div class="sec-body">
-      <figure class="plate term code">
-        <figcaption class="plate-head"><b>commonplace.config.ts</b><span>typescript</span></figcaption>
+      <figure class="plate term code wrap">
+        <figcaption class="plate-head"><b>commonplace.config.ts</b><span>iMessage example</span></figcaption>
         <div class="term-body">
+<span class="line l-sources"><span class="kw">import</span> { imessage } <span class="kw">from</span> <span class="str">"./sources/imessage.ts"</span>;</span>
+<span class="line l-sources"><span class="kw">import</span> raindrop <span class="kw">from</span> <span class="str">"./sources/raindrop.ts"</span>;</span>
+<span class="line l-sources"><span class="kw">import</span> takeout <span class="kw">from</span> <span class="str">"./sources/takeout.ts"</span>;</span>
+<span class="line"><span class="kw">import</span> { defineConfig, sampleRedaction } <span class="kw">from</span> <span class="str">"./src/config.ts"</span>;</span>
+<span class="line gap"></span>
 <span class="line"><span class="kw">export default</span> defineConfig({</span>
 <span class="line l-sources">  sources: [</span>
-<span class="line l-sources">    github(),</span>
-<span class="line l-sources">    prompts(),</span>
+<span class="line l-sources">    raindrop,</span>
+<span class="line l-sources">    takeout,</span>
 <span class="line l-sources l-drop">    imessage({ drop: (m) =&gt; m.handle === <span class="str">"+15550100"</span> }),</span>
 <span class="line l-sources">  ],</span>
-<span class="line gap"></span>
-<span class="line l-redact">  redact: (row) =&gt;</span>
-<span class="line l-redact">    row.type === <span class="str">"event"</span> &amp;&amp; <span class="str">/\b(password|api[_ -]?key|secret)\b/i</span>.test(row.text ?? <span class="str">""</span>),</span>
+<span class="line l-redact">  redact: sampleRedaction,</span>
 <span class="line">});</span>
         </div>
       </figure>
     </div>
     <ul class="rules">
-      <li data-line="sources"><button type="button"><code>sources</code></button><span>is everything the archive holds. A source you leave off is never read.</span></li>
-      <li data-line="drop"><button type="button"><code>drop</code></button><span>keeps matching messages out of new snapshots.</span></li>
-      <li data-line="redact"><button type="button"><code>redact</code></button><span>keeps rows out of the database. Raw snapshots stay on disk.</span></li>
-      <li class="after small">Run <code>commonplace build</code> after changing <code>sources</code> or <code>redact</code>.</li>
+      <li data-line="sources"><button type="button"><code>sources</code></button><span>Choose what to collect and index. This example adds iMessage on a Mac with Full Disk Access.</span></li>
+      <li data-line="drop"><button type="button"><code>drop</code></button><span>Skip matching messages in new iMessage snapshots. Chat details are still collected.</span></li>
+      <li data-line="redact"><button type="button"><code>redact</code></button><span>Exclude matching rows from the database. The sample rule checks text for some secrets. Titles, URLs and raw snapshots remain outside that check.</span></li>
+      <li class="after small">After changing <code>sources</code> or <code>redact</code>, run <code>commonplace build</code> and inspect the results before connecting an agent.</li>
     </ul>
   </div>
 </section>
 
 <section class="sec" id="yours" aria-labelledby="yours-title">
   <div class="sec-head">
-    <div><p class="label"><b>06</b>Yours</p><h2 id="yours-title">Your repo, your sources, your archive.</h2></div>
-    <div class="aside"><p class="line">About 1,400 lines in the core, plus the sources. Bun and SQLite, with no runtime packages. Read it in an afternoon. Change anything.</p></div>
+    <div><p class="label"><b>06</b>Yours</p><h2 id="yours-title">Make the template yours.</h2></div>
+    <div class="aside"><p class="line">The CLI runs directly from your copy using Bun and its built-in SQLite. Keep the repo private if you push it.</p></div>
   </div>
   <div class="tiers cards">
     <article class="tier">
       <h3><span>Read it.</span></h3>
-      <p><code>src/</code> is ten small files. One schema, one builder, one store, two doors.</p>
+      <p>The CLI and MCP server share the same code for looking up records.</p>
       <div class="plate"><pre class="tree">src/schema.ts   <span class="c">things, events, links, verbs</span>
-src/build.ts    <span class="c">replays snapshots; the only writer</span>
-src/store.ts    <span class="c">every read</span>
-src/cli.ts      <span class="c">one door</span>
-src/mcp.ts      <span class="c">the other</span></pre></div>
+src/build.ts    <span class="c">builds the archive</span>
+src/store.ts    <span class="c">searches the archive</span>
+src/cli.ts      <span class="c">terminal commands</span>
+src/mcp.ts      <span class="c">agent tools</span></pre></div>
     </article>
     <article class="tier">
       <h3><span>Change it.</span></h3>
-      <p>A source is one file with two halves: <code>fetch</code> copies what the service gives, <code>rows</code> turns one snapshot into things, events and links.</p>
+      <p>Write one file per source. <code>rows</code> reads a snapshot. Add <code>fetch</code> if you want the source to collect it too.</p>
       <div class="plate"><pre class="tree"><span class="kw">export default</span> defineSource({
   name: <span class="str">"bookmarks"</span>,
   fetch: <span class="kw">async</span> ({ dir }) =&gt; { … },
@@ -312,57 +308,54 @@ src/mcp.ts      <span class="c">the other</span></pre></div>
     </article>
     <article class="tier">
       <h3><span>Keep it.</span></h3>
-      <p>Your repo, your data, your rules. Updates to the template never touch <code>data/</code>.</p>
+      <p>Back up <code>data/</code> separately. Your repo holds the code and config, which can reveal which accounts you use.</p>
       <div class="plate"><pre class="tree">my-commonplace/
   commonplace.config.ts   <span class="c">yours</span>
-  sources/                <span class="c">yours, plus ours</span>
-  data/                   <span class="r">yours, never in git</span></pre></div>
+  sources/                <span class="c">one file per source</span>
+  data/                   <span class="r">ignored by Git</span></pre></div>
     </article>
   </div>
 </section>
 
 <section class="sec" id="start" aria-labelledby="start-title">
   <div class="sec-head solo">
-    <div><p class="label"><b>07</b></p><h2 id="start-title">Start</h2><p class="line">You need Bun, and <code>gh</code> signed in for the GitHub source. On a Mac, iMessage is on by default, so give your terminal Full Disk Access first. <a href="https://github.com/AVGVSTVS96/commonplace#x">X</a> is off until you sign in and add it.</p></div>
+    <div><p class="label"><b>07</b>Start</p><h2 id="start-title">Try the recipe search.</h2><p class="line">You need Git and <a href="https://bun.sh">Bun</a>. The example builds a separate database under <code>examples/</code> using two fictional exports. No accounts, agent or package install required.</p></div>
   </div>
   <div class="split start">
     <div class="sec-body">
-      <figure class="plate term">
+      <figure class="plate term wrap">
         <figcaption class="plate-head"><b>bash</b><button type="button" class="copy" data-copy="install">Copy</button></figcaption>
         <div class="term-body" id="install">
-<span class="line"><b class="p">$</b> gh repo create my-commonplace --template AVGVSTVS96/commonplace --private --clone</span>
-<span class="line"><b class="p">$</b> cd my-commonplace</span>
-<span class="line"><b class="p">$</b> bun install</span>
-<span class="line"><b class="p">$</b> bun add -g "$PWD"</span>
-<span class="line"><b class="p">$</b> commonplace sync</span>
-<span class="line"><b class="p">$</b> commonplace install   <span class="c"># on a Mac: sync on its own</span></span>
+<span class="line"><b class="p">$</b> git clone https://github.com/AVGVSTVS96/commonplace</span>
+<span class="line"><b class="p">$</b> cd commonplace</span>
+<span class="line"><b class="p">$</b> (</span>
+<span class="line">  export COMMONPLACE_DATA=examples</span>
+<span class="line">  bun src/cli.ts build</span>
+<span class="line">  bun src/cli.ts search cardamom</span>
+<span class="line">  bun src/cli.ts timeline</span>
+<span class="line">)</span>
         </div>
       </figure>
+      <p class="small">Look for the August 5 visit and the August 10 note about doubling the orange zest.</p>
     </div>
     <div class="sec-body">
-      <p class="small connect">Then connect your agents:</p>
-      <figure class="plate term">
-        <figcaption class="plate-head"><b>agents</b><span>mcp</span></figcaption>
-        <div class="term-body">
-<span class="line"><span class="c"># Claude Code: MCP server, add-source skill, sync when a session ends</span></span>
-<span class="line">/plugin marketplace add AVGVSTVS96/commonplace</span>
-<span class="line">/plugin install commonplace@commonplace</span>
-<span class="line gap"></span>
-<span class="line"><span class="c"># Codex</span></span>
-<span class="line">codex mcp add commonplace -- commonplace mcp</span>
-<span class="line gap"></span>
-<span class="line"><span class="c"># anything else that speaks MCP</span></span>
-<span class="line">command: commonplace   args: ["mcp"]</span>
+      <p class="connect">For your own archive, <a href="https://github.com/AVGVSTVS96/commonplace#sources">place an export</a> under <code>data/raw/</code> and run these commands from the same repo.</p>
+      <figure class="plate term wrap">
+        <figcaption class="plate-head"><b>bash</b><button type="button" class="copy" data-copy="sync">Copy</button></figcaption>
+        <div class="term-body" id="sync">
+<span class="line"><b class="p">$</b> bun src/cli.ts sync</span>
+<span class="line"><b class="p">$</b> bun src/cli.ts stats</span>
+<span class="line"><b class="p">$</b> bun src/cli.ts timeline --limit 5</span>
         </div>
       </figure>
     </div>
   </div>
-  <p class="strip end">Then ask something only your history can answer.&nbsp;<em>“What was I working on the week before my last trip?”</em></p>
+  <p class="strip end"><a href="https://github.com/AVGVSTVS96/commonplace#make-it-yours">Link the CLI as <code>commonplace</code></a> to run it from anywhere.</p>
 </section>
 
 <aside class="next" aria-label="Next">
   <span class="tag">next</span>
-  <p>Remote MCP for ChatGPT and claude.ai on the web. Calendars and live browser history. Yours, if you send one back.</p>
+  <p>Once you’ve checked what’s in your archive, <a href="https://github.com/AVGVSTVS96/commonplace#connect-an-agent">connect an agent</a> and ask it to show the record behind its answer.</p>
 </aside>
 
 </main>

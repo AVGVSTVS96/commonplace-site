@@ -14,6 +14,6 @@ Open `index.html` through any static server rooted at the repo (fonts come from 
 
 Timing is data: `CHAR` is seconds per typed character, `ENTER` the pause before return, `LATENCY` the pause before output. A step's `hold` or `every` is how long the scene sits after it; a scene's `hold` is the beat at its end. Markup in output lines: `[[id]]` an id, `((dim))`, `{{now}}` today's date, underlined in sky, `«hit»` search highlight, `@@comment@@`. A scene's `hang` is the hanging indent for lines that wrap; `kind: "term small"` sets a tighter 24 px terminal for scenes with more lines.
 
-The look is the site's Field sheet: one framed sheet on the grey page, the sky band with the grid mark and the name on top, a black strip at the foot, terminals as plates with corner crop marks. Every terminal line is real output of commonplace v0.1.0 on the made-up archive in `../demo/` (the same one the site's terminals show).
+The look is the site's Field sheet: one framed sheet on the grey page, the sky band with the grid mark and the name on top, a black strip at the foot, terminals as plates with corner crop marks. The terminal lines in `scenes.js` capture commonplace v0.1.0 on the original fictional Kyoto archive. The current site uses a separate [recipe example](../copy/SITE.md).
 
 `LEARNED.md` is what the hex launch video taught us, and why this one is paced and sounds the way it does.
